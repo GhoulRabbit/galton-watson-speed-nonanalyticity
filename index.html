@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonanalyticity of speed and harmonic dimension on Galton–Watson trees · Zirun Nie</title>
+<meta name="description" content="We answer Question 2.2 of Lyons, Pemantle and Peres in the negative. Even with bounded offspring and no leaves, the speed of biased random walk and the dimension of harmonic measure can both have Taylor radius zero at simple random walk.">
+<meta name="citation_title" content="Nonanalyticity of speed and harmonic dimension on Galton–Watson trees">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/31">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/galton-watson-speed-nonanalyticity/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/galton-watson-speed-nonanalyticity/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
+
+pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}h1{overflow-wrap:anywhere}
+
+h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Nonanalyticity of speed and harmonic dimension on Galton–Watson trees","name":"Nonanalyticity of speed and harmonic dimension on Galton–Watson trees","description":"We answer Question 2.2 of Lyons, Pemantle and Peres in the negative. Even with bounded offspring and no leaves, the speed of biased random walk and the dimension of harmonic measure can both have Taylor radius zero at simple random walk.","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"Organization","name":"Qiuzhen College, Tsinghua University"}},"inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","url":"https://ghoulrabbit.github.io/galton-watson-speed-nonanalyticity/","version":"1.0","sameAs":"https://github.com/GhoulRabbit/galton-watson-speed-nonanalyticity/tree/v1.0","encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ghoulrabbit.github.io/galton-watson-speed-nonanalyticity/paper.pdf"}}</script></head>
+<body><main><header><p class="series">Research preprint · Version 1.0</p>
+<h1>Nonanalyticity of speed and harmonic dimension on Galton–Watson trees</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 31 December 2026</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/galton-watson-speed-nonanalyticity/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/galton-watson-speed-nonanalyticity">Repository</a></nav>
+<p>We answer Question 2.2 of Lyons, Pemantle and Peres in the negative. Even with bounded offspring and no leaves, the speed of biased random walk and the dimension of harmonic measure can both have Taylor radius zero at simple random walk.</p>
+<h2>Problem and results</h2>
+<p>Is the speed of biased random walk on a leafless Galton–Watson tree real analytic throughout the transient regime? How smooth are speed and the dimension of harmonic measure as functions of the bias?</p>
+<p>For each sufficiently large integer d, let a vertex have one child with probability p and d children otherwise. For every 0 &lt; p &lt; 1 both functions are smooth at parent weight one but their Taylor series there have radius zero.</p>
+<p>For speed and harmonic dimension the Borel radius at one equals 2π log(1/p). The paper gives the leading derivative asymptotics, with amplitudes determined by an exponential moment of the reciprocal escape probability conditional on branching.</p>
+<p>In logarithmic bias the leading terms occur in odd orders for speed and even orders for dimension. Returning to parent weight shifts the phases by π log(1/p). At the two ends of the imaginary diameter, the Borel transforms have explicit radial limits after second-order and first-order rescaling, respectively.</p>
+<p>Decomposing geometric chain lengths into blocks and independent remainders gives an expansion valid even when p is close to one. For fixed endpoints all placements of a given number of blocks share the same leading poles. Estimates uniform in the tree depth control the remaining terms after averaging.</p>
+<section lang="zh"><h2>Galton–Watson 树上游走速度与调和测度维数的非解析性</h2><p>Lyons、Pemantle 和 Peres 在 1997 年问题 2.2 中询问，无叶 Galton–Watson 树上的游走速度是否在整个暂态区间实解析。答案为否。取充分大的整数 d，让每个节点以概率 p 生一个子节点，以概率 1−p 生 d 个。对每个 0 &lt; p &lt; 1，游走速度和调和测度的维数在父边权重为 1 处都无限次可微，Taylor 级数收敛半径均为零。两者的 Borel 变换收敛半径都恰为 2π log(1/p)。论文求出了高阶导数主项的振幅和相位。</p></section>
+<h2>Problem sources and related work</h2>
+<ul><li><a href="https://rdlyons.pages.iu.edu/pdf/opentree7.pdf#page=7">Lyons, Pemantle and Peres, 1997, Question 2.2, p. 229</a></li><li><a href="https://rdlyons.pages.iu.edu/errata/opentree1.pdf">Authors’ correction of the bias interval in Question 2.2</a></li><li><a href="https://rdlyons.pages.iu.edu/pdf/biased7.pdf#page=16">Lyons, Pemantle and Peres, 1996, §6, Question 2</a></li><li><a href="https://arxiv.org/abs/1906.07913">Bowditch and Tokushige, differentiability of the speed</a></li><li><a href="https://doi.org/10.1214/21-ECP437">Bowditch and Tokushige, 2021 retraction of the analyticity claim</a></li><li><a href="https://github.com/yspennstate/escape-speed-and-harmonic-dimension-on-galton-watson-trees/tree/349989fdb87fa3601c07d44de6a5fb1d515ca235">Shmalo, Escape, speed and harmonic dimension on Galton–Watson trees, Theorems 1.1 and 1.3</a></li><li><a href="https://arxiv.org/abs/1111.4313">Aïdékon, stationary formula for speed, Theorem 1.1</a></li><li><a href="https://arxiv.org/abs/1707.01811">Lin, harmonic measure, equations (7) and (8)</a></li></ul>
+<h2>Verification</h2>
+<p>The paper gives analytic proofs, including the convergence of finite approximations and the bounds controlling cancellation in the two scalar averages. No Lean formalization is included.</p>
+<h2>Citation</h2>
+<p class="cite">Zirun Nie. Nonanalyticity of speed and harmonic dimension on Galton–Watson trees. Preprint, version 1.0, 31 December 2026. https://github.com/GhoulRabbit/galton-watson-speed-nonanalyticity/tree/v1.0</p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
+<footer><a href="https://github.com/GhoulRabbit/galton-watson-speed-nonanalyticity/blob/v1.0/README.md">Repository overview</a></footer></main></body></html>

@@ -1,0 +1,726 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\DeclareMathOperator{\dist}{dist}
+\hypersetup{pdftitle={Nonanalyticity of speed and harmonic dimension on Galton–Watson trees},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries Nonanalyticity of speed and harmonic dimension\\
+on Galton--Watson trees\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 31 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We answer Question 2.2 of Lyons, Pemantle and Peres in the negative. On a leafless Galton--Watson tree the speed of biased random walk can have Taylor radius zero at simple random walk. The dimension of harmonic measure can have the same singularity. For every sufficiently large integer $d$, take one child with probability $p$ and $d$ children otherwise. For every $0<p<1$, both Taylor series at parent weight one have Borel radius $2\pi\log(1/p)$. We determine their leading derivative asymptotics, including the amplitudes and phases. We decompose geometric chain lengths into independent blocks and remainders and isolate the poles produced by a single long chain of vertices with one child. We sum the contributions of all its placements to control cancellation after averaging over the tree.
+
+
+\section{The two regularity questions}
+
+Give the edge to the parent weight $\lambda>0$ and each edge to a child weight one. At the root choose a child uniformly. On a Galton--Watson tree without leaves and of finite mean $m>1$, write $v(\lambda)$ for the almost sure limiting distance from the root per step. For $0<\lambda<m$ the walk converges to a ray. Write $h(\lambda)$ for the almost sure Hausdorff dimension of its conditional distribution given the tree, with distance $e^{-k}$ between rays sharing exactly $k$ initial edges.
+
+Lyons, Pemantle and Peres asked for the smoothness of both functions in \cite[Section~6, Question~2]{LPP}. In their problem list \cite[p.~229, Question~2.2]{Open} they asked specifically whether the speed is real analytic throughout $(0,m)$. We give bounded offspring counterexamples and determine the growth scale of the derivatives at $\lambda=1$.
+
+\begin{theorem}\label{th:main}
+Let the offspring law be $\Prob(Z=1)=p$ and $\Prob(Z=d)=1-p$. For every sufficiently large integer $d$ and every $0<p<1$, both $g=v,h$ are smooth near one and satisfy
+\begin{equation}\label{eq:exact}
+     \limsup_{j\to\infty}
+       \left(\frac{|g^{(j)}(1)|}{(j!)^2}\right)^{1/j}
+                     =\frac{1}{2\pi\log(1/p)}.
+\end{equation}
+Both ordinary Taylor series at one have radius zero.
+\end{theorem}
+
+The derivative asymptotics involve a moment of an escape probability at a branching vertex. Attach one extra parent to the root and let $X$ be the probability, given the tree, of avoiding this parent forever. Use $\lambda=1$ in the definition
+\[
+      \alpha=\log(1/p),\qquad R_p=2\pi\alpha,\qquad
+      M_p=\E\bigl[e^{\alpha/X}\mid Z=d\bigr].
+\]
+Here $Z$ is the number of children of the root. For the logarithmic bias $z=\log\lambda$, put
+\[
+        b_{g,j}=\frac1{j!}\frac{d^j}{dz^j}g(e^z)\bigg|_{z=0}.
+\]
+
+\begin{theorem}\label{th:Borel}
+In the range of Theorem~\ref{th:main}, $M_p$ is finite. Define
+\begin{equation}\label{eq:constants}
+       C_v=\frac{2v(1)}{\pi\alpha^2}\,p(1-p)^2 M_p^2,\qquad
+       C_h=\frac{2h(1)}{\alpha v(1)}\,p(1-p)^2 M_p^2.
+\end{equation}
+As $j\to\infty$,
+\begin{align}
+     b_{v,j}&=\frac{(j+1)!}{R_p^j}
+                   \bigl(C_v\sin(\pi j/2)+o(1)\bigr),\label{eq:odd}\\
+     b_{h,j}&=\frac{j!}{R_p^j}
+                   \bigl(C_h\cos(\pi j/2)+o(1)\bigr).\label{eq:even}
+\end{align}
+For the original bias, with $s_v=1$, $s_h=0$, let $P_v(x)=\sin x$ and $P_h(x)=\cos x$. Then
+\begin{equation}\label{eq:phase}
+ \frac{R_p^j g^{(j)}(1)}{j!(j+s_g)!}
+     = C_g P_g\bigl(\pi j/2+R_p/2\bigr)+o(1).
+\end{equation}
+Write $\widehat{\mathcal B}_g(w)=\sum_{j\ge0}g^{(j)}(1)w^j/(j!)^2$. These Borel transforms satisfy
+\begin{align}
+   \lim_{r\uparrow1}(1-r)^2 \widehat{\mathcal B}_v(i R_p r)
+       &=\tfrac i2 C_v e^{-i R_p/2},\label{eq:borelv}\\
+   \lim_{r\uparrow1}(1-r) \widehat{\mathcal B}_h(i R_p r)
+       &=\tfrac12 C_h e^{-i R_p/2}.\label{eq:borelh}
+\end{align}
+The limits on the negative imaginary radius are the complex conjugates.
+\end{theorem}
+
+Bowditch and Tokushige \cite{BT} proved differentiability of the speed under moment and bias conditions. A subsequent analyticity claim was retracted \cite{Retr}. Shmalo \cite[Theorems 1.1 and 1.3]{Sh} proved smoothness and an upper bound of the form $C^{j+1}(j!)^2$ for the derivatives in greater generality. He also proved a matching lower bound in finite $L^r$ norms for the \emph{random} probability of escape before a visit to an extra parent. As he points out, the lower bound for this random function leaves a cancellation problem for each of the two scalar averages.
+
+For an example of that problem, put $z=\log\lambda$ and begin with the regular $d$-ary tree. Write $t=t(z)$ for the solution near zero of
+\[
+                     e^{tz}=\frac{e^z(d-1)}{d-e^z},
+            \qquad t(0)=\frac d{d-1}.
+\]
+Placing $\ell$ successive vertices with one child above the tree changes the escape probability to $(e^z-1)/(e^{(\ell+t)z}-1)$. Thus individual long chains have singularities close to zero. In the formula for the speed, two such chains, of lengths $\ell$ and $r$, produce a denominator
+\[
+                         e^{(\ell+r+2t-1)z}-1 .
+\]
+At total length $n$ all $n+1$ placements have the same pair of nearest poles. The numerator for the dimension contains logarithms, but their sum over the placements telescopes.
+
+When $p$ is close to one, even a typical chain is very long. We divide its length by an integer $M$, keeping both the quotient and the remainder. The remainder enters the branching law at order zero, and the expansion parameter $p^M$ is small. A contraction estimate for derivatives in a logarithmic length coordinate makes this possible with a single lower bound on $d$ for all $p$. At derivative order $j$ the important chains have length close to $j/\log(1/p)$. The two random trees at their ends account for the square $M_p^2$ in \eqref{eq:constants}.
+
+\section{The two averages and their Taylor coefficients}\label{sec:averages}
+
+In this section $d\ge2$ and $0<p<1$ are fixed. Only a fixed neighborhood of $\lambda=1$ will be used. Let $X$ be the probability, conditional on the tree, of never hitting an extra parent of the root. By conditioning on the first step and removing returning excursions,
+\begin{equation}\label{eq:rec}
+              X=\frac{S}{\lambda+S},\qquad S=\sum_{i=1}^Z X_i,
+\end{equation}
+with $X_i$ the escapes in the child trees. For an independent copy $Y$ put
+\[
+ D=\lambda-(1-X)(1-Y),\qquad W=\frac{\lambda XY}{D},\qquad
+ U=\frac{X+Y-XY}{D},\qquad F=\log\frac{\lambda}{1-X}.
+\]
+The stationary formulas we use are
+\begin{equation}\label{eq:ratios}
+ v=\frac{\E W}{\lambda\E U},\qquad
+ h=\frac{\E(WF)}{\E W}.
+\end{equation}
+Indeed, Aïdékon's formula \cite[Theorem~1.1]{Aid} gives the ratio of $\E[(Z\mp\lambda)Y/(\lambda-1+Y+S)]$, with the minus sign in the numerator. Its bias range includes our neighborhood since the lower threshold is $p$. The extra reflecting parent used there changes only finitely many steps, since the walk visits the root finitely often. At $p=0$ the formulas also follow directly on the regular tree. By exchangeability one may replace $ZY$ by $S$ inside these expectations. Using $(1-X)(\lambda-1+Y+S)=D$ and symmetry gives the first ratio. For the second, the stationary density in Lin \cite[(7)--(8)]{Lin} is proportional to the conditional mean of $YS/(\lambda-1+Y+S)=W$ given the first tree, and $F=\log(\lambda+S)$. See also Rousselin \cite{Rou} and Shmalo \cite[Appendix on speed and harmonic dimension]{Sh}.
+
+\subsection{Geometric lengths and regular continuation}
+
+Call a vertex unary if it has one child and branching if it has $d$ children. The number of unary vertices before the next branching vertex has the geometric law $\Prob(L=l)=(1-p)p^l$ on the nonnegative integers. These lengths are independent at the root and along all edges of the tree obtained by suppressing unary vertices. Put
+\begin{equation}\label{eq:M}
+   \tau=1-p,\qquad M=\left\lceil\frac{(\log d)^2}{\alpha}\right\rceil,
+   \qquad \xi_*=p^M,\qquad A=M\alpha .
+\end{equation}
+In particular $M\tau\le 1+(\log d)^2$ and $A\ge(\log d)^2$. Write $L=MB+I$, where $B$ and $I$ are independent and
+\begin{equation}\label{eq:block}
+        \Prob(B=b)=(1-\xi_*)\xi_*^b,\quad b\ge0,\qquad
+        \Prob(I=i)=\frac{\tau p^i}{1-\xi_*},\quad 0\le i<M .
+\end{equation}
+We keep the remainder law fixed, and use a variable $\xi$ in place of $\xi_*$ in the law of $B$.
+
+We approximate by finite trees with a regular $d$-ary continuation. Start with a branching root, use $H$ levels of branching vertices, and place $M\min(B,H)+I$ unary vertices on each outgoing edge of these levels. At the next branching vertices continue regularly with no unary vertices. Include an independent initial chain of the same capped length before the first branching vertex. Let $g_H(\xi,z)$ denote either ratio in \eqref{eq:ratios} with independent trees of this law, at $\lambda=e^z$. These are approximations defined by the ratios.
+
+\begin{lemma}\label{lem:approx}
+At $\xi=\xi_*$ both approximations converge with all real derivatives on a neighborhood of $z=0$ to the corresponding functions $g(e^z)$.
+\end{lemma}
+
+\begin{proof}
+Fix a small compact interval about one in $(p,m)$, with right endpoint $\lambda_+$. The escapes of the continued trees dominate the true escapes under the natural coupling. Indeed the regular continuation maximizes escape among degrees at most $d$, and adding a unary vertex decreases escape by \eqref{eq:rec} and the lower bound $X\ge(1-\lambda)_+$. The first $H$ ordinary generations agree with the true tree. Thus the escape $X_H$ lies between $X$ and the wired escape $\widehat X_H$ obtained by putting escape one at ordinary depth $H$.
+
+We recall the path estimate from \cite[Appendix~A]{Sh} for this bounded degree case. In the relative error $(\widehat X-X)/\widehat X$ at a vertex, recursion \eqref{eq:rec} gives a weighted average of the children's relative errors multiplied by $\lambda/(\lambda+S)$, with weights $\widehat X_i/\widehat S$. Choose $c>0$ so that $\Prob(X(\lambda_+)<c)<\eps$, with $\eps$ arbitrarily small, by transience. Along a path to a child the factor is at most $\rho=\lambda_+/(\lambda_++c)<1$ if some sibling has escape at least $c$ at $\lambda_+$, and at most one otherwise. This uses monotonicity of the escape in $\lambda$ from the wired recursion. The maximum product of these bounds over paths of length $H$ controls the root error. By independence of sibling subtrees from the chosen child, the expected sum of the $r$th powers of the products is at most
+\[
+              \bigl(p+(1-p)d(\eps^{d-1}+\rho^r)\bigr)^H .
+\]
+Choose $\eps$ small and then $r\ge1$ large to make the base less than one. Taking the $r$th root bounds the expected relative error exponentially, also conditional on a branching root.
+
+For $\lambda\le1$, comparison with a ray gives $D\ge\lambda\max(X,Y)$, and for $\lambda\ge1$ we have $D\ge\max(X,Y)$. Also $|\lambda-1|\le C D$. Thus $W,U$ are uniformly bounded and their errors are bounded by a constant times the sum of the two relative errors. For $U$ this follows by writing $U=1-(\lambda-1)/D$ and using the larger denominator for the errors in $X,Y$. The factor $F$ is bounded and Lipschitz since $X\le1-\lambda/d$. The true denominators stay bounded below by considering $X,Y\ge c$ at the upper endpoint. This proves uniform exponential convergence of the ratios on the real interval.
+
+The ordinary depth of the random part is at most $N=C M (H+1)^2$. The finite ratios are uniformly bounded and holomorphic on complex disks of radius $c_0/N$ about each point of a smaller real interval in $z$. Here $c_0$ may depend on $p,d$. If $\eta$ bounds the relative change in $\lambda$, a relative error $e<1$ in the child escapes produces relative error at most $(e+\eta)/(1-\eta)$ in \eqref{eq:rec}. Starting with error $O(\eta)$ at the regular boundary, the errors stay $O(c_0)$. At the center, $D\ge c'/N$. For $\lambda\ge1+1/N$ use $D\ge\lambda-1$, and otherwise $1/X\le1+\lambda\max_i(1/X_i)$ gives $1/X=O(N)$ at the root. Thus the relative change in $D$ is $O(c_0)$ by the bounds on the escapes and the change in $\lambda$. The two expectations in the denominators stay away from zero for sufficiently small $c_0$, and the logarithm uses its branch from the real center.
+
+Apply a forward difference of fixed order $j\ge1$ to the difference between successive approximants. If the latter has real uniform norm at most $C e^{-bH}$, its derivative of order $j$ differs from its divided forward difference by $O_{j,d,p}(s(H+2)^{2j+2})$ with step $s$, by Cauchy's bound on the next derivative. Taking $s=e^{-bH/(2j)}$ makes both bounds summable on an interior interval. This gives convergence with every derivative.
+\end{proof}
+
+\subsection{A coordinate for chains}
+
+Set $a=e^z-1$ and use the coordinate
+\begin{equation}\label{eq:x}
+                  x(L)=\frac{a}{e^{Lz}-1},\qquad x(L)\big|_{z=0}=\frac1L .
+\end{equation}
+Here $L$ now denotes a length coordinate, with $X=x(L)$. One unary vertex changes $L$ to $L+1$. At a vertex with $d$ children the new coordinate is
+\begin{equation}\label{eq:phi}
+ \Phi(L_1,\ldots,L_d)=1+\frac{1}{z}\log(1+a/S),
+ \qquad S=\sum_{i=1}^d x(L_i).
+\end{equation}
+All formulas use the removable values at zero. The regular tree has coordinate
+\[
+ t=t(z)=1+\frac{1}{z}\log\frac{d-1}{d-e^z}.
+\]
+If $X=x(L)$ and $Y=x(R)$, put $P=L+R-1$. Substitution in \eqref{eq:ratios} gives the three kernels
+\begin{align}
+ W(L,R)&=\frac{a}{e^{Pz}-1},\label{eq:w}\\
+ U(L,R)&=\frac{e^{Lz}+e^{Rz}-1-e^z}{e^z(e^{Pz}-1)},\label{eq:u}\\
+ V(L,R)&=W(L,R) F(L),\qquad
+ F(L)=\log\frac{e^{Lz}-1}{e^{(L-1)z}-1}.
+ \label{eq:v}
+\end{align}
+Here $R$ denotes the second length coordinate.
+
+For a common cap $H$, write $\mu_{h,H}$ for the law of the coordinate at a branching vertex with $h$ branching levels of random outgoing chains, starting at that vertex, with $\mu_{0,H}=\delta_t$. Let $\bar\mu_{h,H}$ be its translate by an independent $I$ as in \eqref{eq:block}. Write $T_a$ for translation by $a$. Including the blocks of the chain gives
+\begin{align}
+ \rho_{h,H}
+   &=\sum_{\ell=0}^{H-1}(1-\xi)\xi^\ell T_{M\ell}\bar\mu_{h,H}
+                    +\xi^H T_{M H}\bar\mu_{h,H},\label{eq:chain}\\
+ \mu_{h+1,H}&=\Phi_*(\rho_{h,H}^{\otimes d}).\notag
+\end{align}
+The root coordinate in Lemma~\ref{lem:approx} has law $\rho_{H,H}$. We suppress the cap subscript when clear. In complex parameters, finite laws act by finite weighted sums of evaluations, first as germs at $z=0$.
+
+Divide all three scalar expectations by $(1-\xi)^2$. For $J=W,U,V$ the resulting series $A_{J,H}$ has the expression
+\begin{equation}\label{eq:outer}
+ A_{J,H}=\sum_{\ell+r<H}\xi^{\ell+r}
+       \iint J(M\ell+u,Mr+w)\,d\bar\mu_H(u)d\bar\mu_H(w)
+                    \pmod {\xi^H}.
+\end{equation}
+The ratios are $A_{W,H}/(\lambda A_{U,H})$ and $A_{V,H}/A_{W,H}$. Call $\ell+r$ in an individual factor its \emph{outer length}, counted in blocks. Within each branching law we instead use
+\begin{equation}\label{eq:tel}
+ \rho_h=\bar\mu_h+\sum_{\ell=1}^{H}\xi^\ell
+     \bigl(T_{M\ell}\bar\mu_h-T_{M(\ell-1)}\bar\mu_h\bigr).
+\end{equation}
+Call such an $\ell$ an \emph{inner length}. The difference in parentheses has mass zero. This will be crucial for controlling the sum over depths of the inner chains.
+
+\section{Complex estimates at a branching vertex}\label{sec:branch}
+
+At a branching vertex all but possibly one child have relatively short chains. Their sum keeps the logarithm in \eqref{eq:phi} regular even if the remaining escape has negative real part. The new issue when $p$ approaches one is that even chains with no full block can be arbitrarily long as $M$ increases. We will bound a logarithmic derivative under the remainder law.
+
+In this section $c,C$ are absolute positive constants that may change between occurrences. Take $d$ sufficiently large, uniformly in $p$, and then $n$ sufficiently large in terms of $d,p$. Fix $.85n\le B\le1.1n$ and $|z|\le2\pi/(MB)$. Keep degrees through $n$ in $\xi$. An inner length $\ell$ is allowed if $\ell\le n/2$ or
+\begin{equation}\label{eq:allow}
+           B\ge\ell+1.1+.01(n-\ell)+.2(1+n-\ell).
+\end{equation}
+We can omit any unwanted lengths from \eqref{eq:tel}. We can also give each retained summand its own formal variable to record the lengths used.
+
+For $0\le k\le n$ put $r_k=M(C_0/d+.01k)$, with a sufficiently large absolute $C_0$. Define two convex open domains by
+\begin{align}
+ \cD_k&=\{u:\ \Re(u-1)>b/d,\ |u-1|<r_k,\
+                         |\arg u|<.1+.001 k M |z|\},\label{eq:domain}\\
+ \Delta_k&=\{u:\ \Re(u-1)>2b/d,\ |u-1|<r_k/2,\
+                         |\arg u|<.05+.001 k M |z|\}.\notag
+\end{align}
+Here $b>0$ is a sufficiently small absolute constant. The regular point $t$ belongs to all the inner domains. For each $u\in\Delta_k$ its distance from the complement of $\cD_k$ is at least $c|u|/d$. This follows from the three gaps in the definition, using $\Re u\ge .98|u|$ for $|u|\ge2$.
+
+\begin{lemma}\label{lem:branch}
+Let $k_i,\ell_i$ be nonnegative integers with $k=\sum_i(k_i+\ell_i)\le n$, and each positive $\ell_i$ allowed. Take $L_i=u_i+I_i+M s_i$ with $u_i\in\cD_{k_i}$, $0\le I_i<M$ integral and $s_i=\ell_i$ or $\ell_i-1$, requiring $s_i=0$ for $\ell_i=0$. Then \eqref{eq:phi} is holomorphic and takes its values in $\cD_k$. The same holds with all domains replaced by $\Delta$. At degree zero, if each input $u_i$ has absolute angle at most $.005$, so does the output.
+\end{lemma}
+
+\begin{proof}
+Write $A_0=\sum_i1/L_i$, $k_*=\max_i k_i$ and $h=k-\max_i(k_i+\ell_i)$. Each $|L_i|\le M(1+C_0/d+\ell_i+.01 k_i)$. All lengths have angle of absolute value at most $.1+.001 k_*M|z|<.12$. Dropping a child with largest $k_i+\ell_i$ and applying Cauchy--Schwarz to the remaining moduli gives
+\begin{equation}\label{eq:lowerA}
+    |\arg A_0|\le .1+.001 k_*M|z|,\qquad
+    \Re A_0\ge \frac{c d^2}{M(d+h)} .
+\end{equation}
+If $\ell_i\le n/2$ then $|L_i z|$ stays in a fixed disk of radius less than $2\pi$. Hence $|x(L_i)-1/L_i|\le C|z|$. For a possible single $\ell_i>n/2$, denoted by $q$, the gap $B-|L_i|/M$ is at least $.2(1+n-q)$ by \eqref{eq:allow}. The error estimate then holds with an extra factor $n/(1+n-q)$. Both assertions follow from boundedness of
+\[
+          (2\pi-|w|)\left|\frac1{e^w-1}-\frac1w\right|
+                        \quad (|w|<2\pi)
+\]
+and $a/z=1+O(|z|)$. In particular $|S|\le C d$. Using \eqref{eq:lowerA} gives
+\begin{equation}\label{eq:relative}
+ \left|\frac{S-A_0}{A_0}\right|\le
+ \begin{cases}
+ C M|z|(1+h/d) &\text{if all $\ell_i\le n/2$},\\
+ C M|z|(1+n/d) &\text{if $q>n/2$}.
+ \end{cases}
+\end{equation}
+For the second line use $h\le n-q$. Both bounds are small since $Mn|z|\le2\pi/.85$.
+
+The logarithm is defined by its series, and
+\[
+       \Phi-1=\frac1S\left(1+O\bigl(|z|(1+1/|S|)\bigr)\right).
+\]
+Thus the relative errors in replacing $\Phi-1$ by $1/A_0$ obey \eqref{eq:relative} with a changed constant. We have $\Re(\Phi-1)\ge c/d$ and $|\Phi-1|\le CM(d+h)/d^2<r_k/4$ by first taking $C_0$ large and then $d$ large. All constants here can be chosen independently of $C_0$ once $C_0/d<.01$.
+
+For the angle, if $q>n/2$ use $k-k_*\ge q$ to absorb $C M|z|(1+n/d)$ into $.001(k-k_*)M|z|$. With no $q$ and $h\ge d$ use $k-k_*\ge h$ to absorb $CM|z|(1+h/d)$. In the remaining case $h<d$, the angle error is $O(M|z|)$ and $|\Phi-1|\le CM/d$. Adding one to a number of this modulus and angle of absolute value at most $.2$ reduces its absolute angle by a factor at most $1-c/(1+M/d)$, as follows by differentiating its angle along the horizontal segment. This absorbs the error for $n$ sufficiently large in terms of $d,M$. These arguments apply unchanged when the constant angle $.1$ is replaced throughout by $.05$ or $.005$. Taking $b$ small enough leaves room for $\Re(\Phi-1)\ge4b/d$.
+\end{proof}
+
+\subsection{Contraction under the remainder law}
+
+The degree-zero branching laws have support in $\Delta_0$ with absolute angle at most $.005$ by the preceding lemma. For bounded holomorphic tests on $\cD_k$ put
+\begin{equation}\label{eq:norm}
+ \|f\|_k=\max\left\{\sup_{\cD_k}|f|,\quad
+                      d^3\sup_{\Delta_k}|u f'(u)|\right\}.
+\end{equation}
+The distance estimate following \eqref{eq:domain} gives $\|f\|_k\le C d^4\sup|f|$. Write $\|\nu\|_k^*$ for the dual norm. A product of $r$ such functionals acting on a bounded holomorphic function of $r$ variables is bounded by its supremum times $(C d^4)^r$ times the product of the dual norms, by successive application.
+
+\begin{lemma}\label{lem:linear}
+Take independent remainders $I_1,\ldots,I_d$ with law \eqref{eq:block}. Independently take $u_2,\ldots,u_d\in\Delta_0$ with absolute angle at most $.005$, fixed or random. For $u\in\cD_k$ write
+\[
+      T f(u)=d\,\E f\bigl(\Phi(I_1+u,I_2+u_2,\ldots,I_d+u_d)\bigr).
+\]
+Uniformly in these sibling inputs, $\|Tf-Tf(t)\|_k\le\tfrac12\|f\|_k$ for sufficiently large $d$.
+\end{lemma}
+
+\begin{proof}
+Assume $\|f\|_k\le1$ and put
+\[
+       Y=\sum_{i=2}^d (I_i+1+C_0 M/d)^{-1}.
+\]
+The real part of the sibling escape sum is at least $cY$ by the small angle and $M|z|=O(1/n)$. For the first child, $|(I_1+u)z|$ is bounded by $.1$ for large $n,d$. Its escape is comparable in modulus to $(I_1+|u|)^{-1}$, has absolute angle less than $.3$, and its derivative is bounded by $C/(I_1+|u|)^2$. Consequently $|S|$ is comparable to the sum of the escape moduli and $|\Phi|$ to $1+1/|S|$. Differentiation gives
+\begin{equation}\label{eq:elastic}
+    \left|\frac{u\,\partial_u\Phi}{\Phi}\right|
+       \le \frac{C|u|}{(I_1+|u|)^2\,Y(1+Y)} .
+\end{equation}
+
+We claim
+\begin{equation}\label{eq:smalltwo}
+ \sup_{u\in\Delta_k}d\,\E\left|\frac{u\,\partial_u\Phi}{\Phi}\right|=o_d(1),
+           \qquad d\,\Prob\bigl((1+I_1)Y\le C_1\bigr)=o_d(1)
+\end{equation}
+for any fixed $C_1$, uniformly in $p$. If $\tau\ge d^{-1/4}$ then $M\le1+d^{1/4}(\log d)^2$ and $Y\ge c d/M$. The first assertion follows from $CM^2/d=o(1)$, and the event in the second is empty.
+
+Suppose now that $\tau<d^{-1/4}$. We show
+\begin{equation}\label{eq:Y}
+                          \E Y^{-1}\le\frac C{\tau d\log d}.
+\end{equation}
+Indeed $M\tau\le1+(\log d)^2$ and $\alpha\le 2\tau$, so $M\tau\ge(\log d)^2/2$. For each dyadic $a$ between $d^{-1/5}$ and $1/2$, a remainder belongs to $a\le\tau I_i<2a$ with probability at least $ca$. This follows by counting the integers and using $p^i=e^{-\alpha i}\ge e^{-2}$ on that interval. Except on an event of probability $O(e^{-c d^{4/5}})$, every such interval contains at least $c d a$ of the $d-1$ siblings, by the binomial tail bound and a union bound. Each contributes at least $c\tau/a$ to $Y$ since $\tau(1+C_0 M/d)\le a$ for large $d$. These disjoint intervals give $Y\ge c\tau d\log d$. On the exceptional event use $Y^{-1}\le CM/d$, proving \eqref{eq:Y}.
+
+Every atom of $I_1$ has probability at most $2\tau$. Therefore for $r\ge1$,
+\[
+      \E\frac{r}{(I_1+r)^2}\le C\tau,\qquad
+      \Prob\bigl(1+I_1\le C_1/Y\mid Y\bigr)\le 2\tau C_1/Y .
+\]
+Together with independence, \eqref{eq:elastic} and \eqref{eq:Y} prove \eqref{eq:smalltwo}.
+
+For $u\in\Delta_k$ the image lies in $\Delta_k$, so the first bound in \eqref{eq:smalltwo} bounds the derivative part of \eqref{eq:norm} for $Tf$ by $o_d(1)$. For the supremum part take any $u\in\cD_k$. On $(1+I_1)Y>C_1$ the first escape is at most $C/C_1$ times the sibling sum in modulus. With $C_1$ large, the two outputs at $u,t$ have absolute angle below $.04$ by the sibling angle bound and \eqref{eq:phi}. Their moduli relative to one another differ from one by at most $C/C_1$, and their complex difference is at most $C/C_1$ times either modulus. By the radial and real-part bounds of Lemma~\ref{lem:branch} the joining segment is in $\Delta_k$. Integrating $f'$ along it costs $O(d^{-3})$. On the complementary event use $2\sup|f|$. The second bound in \eqref{eq:smalltwo} now gives $\sup|Tf-Tf(t)|=o_d(1)$, as required.
+\end{proof}
+
+\subsection{Coefficient estimates uniform in the height}
+
+We use $P_d$ for bounds of the form $d^C$ with absolute $C$, which may increase at different occurrences. This polynomial dependence is important since the actual parameter is $\xi_*\le \exp(-(\log d)^2)$. Constants allowed to depend arbitrarily on $d,p$ will be indicated separately.
+
+For a multi-index $\sigma=(\sigma_1,\ldots,\sigma_n)$ of nonnegative integers put $|\sigma|_*=\sum_{\ell=1}^n\ell\sigma_\ell$. Let $\mu_{h,\sigma}$ denote the coefficient using $\sigma_\ell$ inner lengths equal to $\ell$, of total degree $k=|\sigma|_*$. Equivalently replace $\xi^\ell$ in \eqref{eq:tel} by the variable $y_\ell$ and take the coefficient of $y^\sigma$. All positive coefficients have mass zero by \eqref{eq:tel} and induction on $h$. By Lemma~\ref{lem:branch} they are finite sums of evaluations in $\cD_k$.
+
+\begin{lemma}\label{lem:major}
+With the restrictions on $B,z$ and the inner lengths above, for $1\le k\le n$ and every height and cap we have
+\begin{align}
+ \sum_{|\sigma|_*=k}\|\mu_{h,\sigma}\|_k^*&\le P_d^k,\label{eq:total}\\
+ \sum_{\substack{|\sigma|_*=k\\ \sigma_q=1}}\|\mu_{h,\sigma}\|_k^*
+      &\le P_d^{\,k-q+1}\qquad (q>n/2,\ q\le k).\label{eq:big}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In a positive coefficient of $\mu_{h+1}$ the terms with one nonconstant input from the first term in \eqref{eq:tel} and $d-1$ degree-zero inputs give the functional $\mu_{h,\sigma}$ applied to $Tf$ from Lemma~\ref{lem:linear}. Subtracting $Tf(t)$ uses mass zero and gives the factor $1/2$.
+
+In every other term, $r$ nonconstant inputs cost at most $(C d^4)^r$ times their dual norms by the tensor bound, because the degree-zero inputs are probability laws and can be averaged at cost one. The choice of slots and the signs in \eqref{eq:tel} cost at most $\binom dr 2^r$. The independent remainders are averaged at cost one. Thus a coefficientwise majorant for the polynomial of dual norms of positive coefficients is $J(Y)$, where $Y=\sum_\ell y_\ell$ over the retained lengths and
+\begin{equation}\label{eq:majorant}
+    J=\tfrac12 J+D Y(1+J)+\sum_{r\ge2}
+                      \bigl(D(J+Y(1+J))\bigr)^r
+\end{equation}
+with $D=C d^5$ sufficiently large. This follows by induction on the height, with the second term accounting for one shifted input. The solution with zero constant term has nonnegative coefficients by iteration. At $Y=D^{-5}$ the right side maps $[0,D^{-3}]$ into itself for large $D$. Monotone iteration from zero proves convergence there and bounds every coefficient by $D^{5k}$ at degree $k$.
+
+Substitution $y_\ell=s^\ell$ is majorized by $J(s/(1-s))$, giving \eqref{eq:total}. For one distinguished occurrence of $q$ set $y_q=u$ and use the coefficient of $u$ in $J(u+s/(1-s))$. The same coefficient bounds on $J$ give \eqref{eq:big} by expansion, since differentiation costs at most an additional factor $k-q+1$ at residual degree $k-q$.
+\end{proof}
+
+\begin{lemma}\label{lem:end}
+Let $\mu_{h,k}$ denote the full coefficient of order $k$ in the branching law with all lengths retained and cap at least $k$. For fixed $k$, on a sufficiently small complex disk about zero these functionals converge in dual norm with error $O_{d,p,k}((3/4)^h)$ as $h\to\infty$. Write $\mu_k$ for the limit at $z=0$. On
+\[
+   \widetilde{\cD}_k=\{u:\ \Re(u-1)>b/(2d),\
+                  |u-1|<2r_k,\ |\arg u|<.15\}
+\]
+and for each bounded holomorphic test $f$, the action of $\mu_{h,k}$ at small $z$ differs from $\mu_k(f)$ by at most
+\begin{equation}\label{eq:freeze}
+                C_{d,p,k}\bigl(|z|+(3/4)^h\bigr)\sup |f|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose the degree bound $n$ sufficiently large compared to $k,d,M$, use $B=n+4$ and allow all lengths. At degree zero, compare two consecutive heights by replacing the $d$ inputs one at a time. Each replacement acts on a mass-zero difference. By Lemma~\ref{lem:linear} its norm costs at most $1/(2d)$ times the norm of that difference, since the sibling laws at both heights satisfy the angular bound. The total contraction is at most $1/2$.
+
+Now compare consecutive heights at positive order $k$. The terms with one unshifted degree-$k$ input give the same contraction on its difference. Replacing the degree-zero siblings in these terms costs $O_{d,p,k}(2^{-h})$ by the tensor bound and Lemma~\ref{lem:major}. All other terms use only lower coefficients and so their differences are $O_{d,p,k}((3/4)^h)$ by induction, replacing one input at a time. These estimates are uniform in the chosen $z$ disk. Summing the resulting geometric bounds first for the consecutive differences and then for their tails proves the convergence assertion. The cap has no effect on any coefficient through order $k$ once it is at least $k$ by \eqref{eq:tel}.
+
+The varying $\cD_k(z)$ lie inside $\widetilde{\cD}_k$. For a fixed test the finite evaluations are holomorphic on this common disk and bounded by $C_{d,p,k}\sup|f|$ by Lemma~\ref{lem:major}. Cauchy's bound on a smaller disk and convergence at zero give \eqref{eq:freeze}.
+\end{proof}
+
+\section{Coefficients in the probability of another block}\label{sec:orders}
+
+Write $a_{H,n}(z)=[\xi^n]g_H(\xi,z)$, allowing either ratio, and set $a_n=\lim_{H\to\infty}a_{H,n}$. We justify this limit and the identity
+\begin{equation}\label{eq:series}
+           b_{g,j}=\sum_{n\ge0}\xi_*^n c_{g,n,j},
+     \qquad c_{g,n,j}=[z^j] a_n .
+\end{equation}
+
+\begin{lemma}\label{lem:holp}
+Each limit $a_n$ exists locally uniformly near zero. There are $L_{d,p}\ge4$ and $P_d=d^C$ with absolute $C$ such that
+\begin{align}
+       |a_{H,n}(z)|&\le P_d^{n+1}
+                &&(|z|\le 2\pi/(M(n+L_{d,p}))),\label{eq:coarse}\\
+       |c_{g,n,j}|&\le P_d^{n+1}
+                     \left(\frac{M(n+L_{d,p})}{2\pi}\right)^j .\label{eq:rough}
+\end{align}
+Formula \eqref{eq:series} holds for all $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+Take $B=n+4$ for large $n$ so every inner length is allowed. For smaller orders use a fixed larger degree bound and then increase $L_{d,p}$. The unconditional coefficients are given by \eqref{eq:tel} even when $H\le n$. In an individual product of degree $m\le n$, the two lengths $L,R$ of \eqref{eq:w}--\eqref{eq:v} have real parts above $1+b/d$. They obey
+\[
+             |P|,\ |L|,\ |R|\le M(m+2.1),\qquad
+                      |P|\ge c(1+I_1+I_2).
+\]
+Indeed a translated term of index $\ell$ and residual degree $k$ has modulus at most $M(\ell+1+C_0/d+.01k)$. The angles ensure $|P|$ is comparable to $|L|+|R|$.
+
+Use the scaled kernels $M W,M V,U$ for estimates. On the indicated disk, $|Pz|\le2\pi-c/(m+1)$, and similarly for $(L-s)z$ with $0\le s\le1$. From the kernels and
+\begin{equation}\label{eq:Fint}
+                F(L)=\int_0^1\frac{z}{1-e^{-(L-s)z}}\,ds
+\end{equation}
+we deduce
+\[
+ |U|\le C(m+1),\qquad
+ |M W|+|M V|\le C d(m+1)\frac{M}{1+I_1+I_2}.
+\]
+For small $|Pz|$ use that the numerator of $U$ is $O(|Pz|)$. Away from zero the reciprocal denominator is $O(m+1)$. The integral specifies the logarithm branch and is bounded by $Cd$ since $|L-s|\ge b/d$ and $|z|(m+1)\le C/M$. The average of the remaining bound is polynomial in $d$ since
+\begin{equation}\label{eq:remav}
+      \E\frac{M}{1+I_1+I_2}
+          \le 4 M\tau^2\sum_{l\ge0}p^l
+          =4M\tau\le4(1+(\log d)^2).
+\end{equation}
+Here we sum over $I_1+I_2=l$, with at most $l+1$ choices for the split.
+
+Thus the tensor bound, \eqref{eq:total} and \eqref{eq:tel} give bounds $P_d^{m+1}$ for the degree-$m$ scalar averages with these scaled kernels. At degree zero $U$ is uniformly close to one and $\Re(M W)\ge c$ because the lengths have small angle, modulus at most $2M$ and $M|z|$ is small. The order-zero reciprocal denominators in the scaled ratios are therefore bounded by an absolute constant. These ratios give $M v_H$ and $h_H$. Expanding the reciprocal denominators geometrically gives \eqref{eq:coarse}, since the number of ordered compositions of $n$ is at most $2^n$.
+
+For fixed $n$ the coefficients converge locally uniformly by Lemma~\ref{lem:end} applied to the finitely many pairs in \eqref{eq:outer}. In particular at $z=0$ the convergence rate at fixed order is $O_{d,p,n}((3/4)^H)$. Cauchy's bound gives \eqref{eq:rough}, also before the height limit. At any finite height the ratios are analytic near $(\xi,z)=(0,0)$. Their Taylor coefficients in $z$ at zero are rational functions of $\xi$ with denominators given by powers of the scalar denominators there. These have no zeros on $|\xi|<1/P_d$ after increasing $P_d$, by the same bounds on the scaled averages and their constant terms. Thus the $\xi$ series of each derivative converges to the derivative at $\xi_*=\exp(-A)$, since $A\ge(\log d)^2$. The bound \eqref{eq:rough} is summable there for each fixed $j$, uniformly in height. Lemma~\ref{lem:approx} yields \eqref{eq:series}.
+\end{proof}
+
+\subsection{Contributions with a given longest length}
+
+Put $s_v=1$, $s_h=0$ and
+\[
+       Q_{g,n,j}=n^{s_g}\left(\frac{Mn}{2\pi}\right)^j,
+       \qquad K=j/n,\qquad K_0=(\log d)^2/4.
+\]
+From now on $H>n$ and $K$ belongs to a fixed compact interval $[K_0,K_1]$, where $K_1$ may depend on $p,d$.
+
+For a quotient with numerator $N$ and denominator $D$ from \eqref{eq:outer}, use the exact expansion
+\begin{equation}\label{eq:quotexpand}
+ \frac{N}{D}=g_0+\frac{N_+-g_0 D_+}{D_0}
+             \sum_{r\ge0}(-D_+/D_0)^r .
+\end{equation}
+Subscript zero denotes the constant term in $\xi$, and the plus sign denotes the part of positive degree. Use the scaled kernels of Lemma~\ref{lem:holp} for bounds, dividing the resulting speed by $M$ at the end. Each term of degree $n\ge1$ is a product of positive-degree factors as in \eqref{eq:outer}, with scalar multipliers from \eqref{eq:quotexpand}. The sum of all its outer and inner lengths is $n$. At most one length exceeds $n/2$.
+
+\begin{proposition}\label{prop:err}
+Take the coefficient of $z^j$ in $a_{H,n}$ and divide by $Q_{g,n,j}$. In this normalized coefficient the contribution of terms with all lengths at most $n/2$ tends to zero as $n\to\infty$. For $1\le m<n/2$ the contribution with a length $n-m$ is bounded in modulus by
+\begin{equation}\label{eq:err}
+                     C_{d,p,K_1} P_d^m e^{-K m/20}.
+\end{equation}
+Both estimates are uniform in $H>n$ and $K\in[K_0,K_1]$.
+\end{proposition}
+
+\begin{proof}
+\emph{No length above $n/2$.}
+Use $B=.9n$. Every outer pair has $|P|,|L|,|R|\le M(n/2+2.1+.01n)$ by \eqref{eq:domain}. Thus all kernel arguments stay away from the nonzero multiples of $2\pi i$ on the disk. Keeping only inner lengths up to $n/2$ gives a bound $P_d^n$ for the total by the proof of \eqref{eq:coarse}, including the remainder average \eqref{eq:remav}. After Cauchy estimation and normalization this is at most $P_d^n(.9)^j$, which tends to zero since $K_0=(\log d)^2/4$ and $d$ is sufficiently large.
+
+\smallskip\noindent
+\emph{One inner length $q=n-m>n/2$.}
+Let $1\le m<n/2$. Use
+\[
+                        B_m=n+4-.1m.
+\]
+Condition \eqref{eq:allow} holds since $B_m-q-1.1-.01m=2.9+.89m\ge .2(1+m)$. Every outer length is at most $m$, so the same kernel bounds apply as above. By \eqref{eq:big} the factor containing $q$ costs only $P_d^{k-q+1}$ for a branching law of degree $k$. The other branching coefficients use \eqref{eq:total}.
+
+We detail the counting used here and below. Remove the distinguished length. The remaining degrees on the left and right of its factor, and the extra degrees within that factor, form a decomposition of $m$. The positive degrees on either side have at most exponentially many ordered compositions. In an ordinary factor of degree $a\ge1$ the outer split and the two branching degrees admit at most $(a+1)^4$ choices. Their product is at most $C^m$. For the distinguished factor there are at most $2(m+1)^4$ choices when the long length is inner. For a distinguished outer length there are in addition at most $n+1$ choices of its split, with only $(m+1)^2$ choices for its two branching degrees. Lemma~\ref{lem:major} already sums over the inner placements, including depths. Each remainder is averaged inside its factor. The number of positive factors is at most $m+1$, so the scalar multipliers cost at most $P_d^{m+1}$. Thus the total bound in the present case is $P_d^{m+1}$ with a changed polynomial. After normalization we get at most
+\begin{equation}\label{eq:msum}
+                 P_d^{m+1}\left(\frac{B_m}{n}\right)^j
+                         \le P_d^{m+1} e^{4K_1-K m/10}.
+\end{equation}
+
+\smallskip\noindent
+\emph{One outer length $q=n-m>n/2$.}
+Let $1\le m<n/2$. All inner lengths are at most $m$. We use $B_m$ again, now estimating the angular derivative to avoid a loss of order $n$.
+
+For $z_\theta=2\pi e^{i\theta}/(M B_m)$ put
+\[
+       y=\frac{m+1}{n}+
+                 \dist\bigl(\theta,\pi/2+\pi\mathbb Z\bigr).
+\]
+On the local disk $|z-z_\theta|\le c |z_\theta|y$ with $c>0$ sufficiently small, all branching estimates still apply, since the inner lengths are at most $n/2$ and one may use $B=.85n$. Ordinary factors have degree at most $m$ and the same bounds as in the first case. For the distinguished pair let $L=M\ell+I_1+u$, $R=Mr+I_2+w$, $\ell+r=q$, with $u,w$ in the domains of their respective degrees, which sum to at most $m$. We claim that on the local disk
+\begin{equation}\label{eq:local}
+          M(|W|+|V|)\le\frac{C d}{ny},
+               \qquad |U|\le\frac{C}{y}.
+\end{equation}
+
+For $P/M$ and $(L-s)/M$, $0\le s\le1$, the real parts are positive, the moduli are at most $q+2.1+.01m$, and the absolute imaginary parts are bounded by $.1+.01m$. The radial gap in length from $B_m$ is at least $1.9+.89m$. Thus the products $Pz_\theta$ and $(L-s)z_\theta$ are at distance at least $c' y$ from $\pm2\pi i$. Indeed the radial gap gives $c'(m+1)/n$. For angular distance larger than a fixed multiple of $(m+1)/n$, use the distance of the positive real ray rotated by $\theta$ from the two points, subtracting an error at most $2\pi(.1+.01m)/B_m$. These bounds persist on the local disk by decreasing $c$. Higher nonzero multiples of $2\pi i$ stay a fixed distance away. Since $|P|\ge Mq$, $Pz$ stays away from zero as well. For $(L-s)z$ near zero, the integrand of \eqref{eq:Fint} is bounded by $C/|L-s|\le Cd$. Away from zero it is bounded by $C/(Mny)$. This proves \eqref{eq:local} and continues the logarithm to the local disks. On the entire disk of radius $2\pi/(M B_m)$ regularity follows from the radial gaps alone.
+
+Apply the tensor bound on the local disks. By the count above the total for this $m$ is bounded by $P_d^{m+1} n^{s_g}/y$, including the $q+1$ splits, since the dimension quotient uses only the scaled $W,V$. By Cauchy's estimate the angular derivative is at most $P_d^{m+1}n^{s_g}/y^2$. Integration by parts once in the coefficient integral gives after normalization the bound
+\[
+      P_d^{m+1}\left(\frac{B_m}{n}\right)^j
+            \frac1j\int_0^{2\pi}\frac{d\theta}{y^2}
+        \ \le\ \frac{P_d^{m+1}}{K(m+1)} e^{4K_1-K m/10}.
+\]
+Together with \eqref{eq:msum} this proves \eqref{eq:err}.
+\end{proof}
+
+\section{The leading contribution of a long chain}\label{sec:res}
+
+Fix $m\ge0$, set $q=n-m$, and let $n$ tend to infinity. We determine the contribution of length $q$ to $[z^j]a_{H,n}/Q_{g,n,j}$. All limits are uniform for $K=j/n\in[K_0,K_1]$. We may take the height to infinity at each fixed $n$ by Lemma~\ref{lem:holp}.
+
+\subsection{An inner chain}
+
+\begin{lemma}\label{lem:inside}
+The normalized contribution of an inner length $q$ tends to zero, uniformly for $H>n$.
+\end{lemma}
+
+\begin{proof}
+Use $B=n+4$ and $z=2\pi e^{i\theta}/(M(n+4))$. All terms in question have bounded total norm depending on $m,d,p$ only, by the proof of \eqref{eq:msum} and \eqref{eq:big}, also for $m=0$. We prove pointwise convergence to zero off $\theta=\pi/2,3\pi/2$.
+
+For any fixed $a'\le m$ the two escapes $x(M q+I+u)$ and $x(M(q-1)+I+u)$ tend uniformly to zero for $u\in\cD_{a'}$ and all remainders. Their denominators tend to $\exp(2\pi e^{i\theta})-1\ne0$. At the vertex where the summand of \eqref{eq:tel} with $\ell=q$ is inserted, the remaining inputs have total order at most $m$. Their escape sum is bounded away from zero, since their lengths have bounded modulus and angle at most $.1+o(1)$, and $x(L)=1/L+o(1)$ there. Consequently the output of $\Phi$ changes by $o(1)$ upon replacing the distinguished escape by zero.
+
+The outputs before and after this replacement stay a positive distance from the boundary of $\cD_{q+a'}$ for total degree $q+a'$, $0\le a'\le m$. Indeed $\Re(\Phi-1)\ge4b/d$ before the replacement by Lemma~\ref{lem:branch}. The moduli are bounded in terms of $d,p,m$ and the limiting upper bound for the angle is $.1$, whereas the domain allows limiting angle $.1+.002\pi$. A test of norm one therefore changes by $o(1)$ by Cauchy's bound. With the distinguished escape replaced by zero the two terms of \eqref{eq:tel} cancel. The tensor bound proves an $o(1)$ estimate for the contribution inserted directly at this vertex.
+
+Let $N_a$ be the supremum over heights of the sum of norms of branching coefficients of order $q+a$ containing the index $q$. These numbers are bounded by \eqref{eq:big}. For terms in which the index occurs farther down, the one unshifted input of the same order costs at most $\tfrac12 N_a$ by Lemma~\ref{lem:linear}. Every other term containing the index in a subtree uses some $N_{a'}$ with $a'<a$. Thus
+\[
+                N_a\le\tfrac12 N_a+C_{d,p,m}\sum_{a'<a}N_{a'}+o(1),
+\]
+hence $N_a=o(1)$ successively for $a=0,\ldots,m$. This proves the pointwise assertion for the scalar products as well. Cauchy's formula and dominated convergence finish the proof, since $((n+4)/n)^j$ is bounded for $K\le K_1$.
+\end{proof}
+
+\subsection{The two endpoint laws}
+
+Write $\mu(\xi)=\sum_{k\ge0}\xi^k\mu_k$ for the series of functionals from Lemma~\ref{lem:end} at $z=0$, and $\bar\mu(\xi)$ for the translate by an independent remainder. Put $G_g(\xi)=\sum_{n\ge0}a_n(0)\xi^n$, the limiting scalar ratio at $z=0$. For clarity we use unscaled kernels from now on. The limiting denominators, including the normalization in \eqref{eq:outer}, are
+\begin{equation}\label{eq:den}
+         D_v(\xi)=\frac{1}{(1-\xi)^2},\qquad
+         D_h(\xi)=\frac{G_v(\xi)}{(1-\xi)^2},
+\end{equation}
+because $U=1$ at zero. The scalar series $G_g,D_g$ and $1/D_g$ are analytic on $|\xi|<1/P_d$ by Lemma~\ref{lem:holp} and its proof. At $\xi=\xi_*$ one has $G_g(\xi_*)=g(1)$. The stationary interpretation is needed only at this parameter.
+
+\subsection{The residues with given endpoints}
+
+Take $u=I_1+u'$, $w=I_2+w'$, with $u',w'$ in the enlarged domains from Lemma~\ref{lem:end} of degrees adding to at most $m$. Set
+\[
+  P=Mq+u+w-1,\qquad
+  S_J(z)=\sum_{\ell=0}^q J(M\ell+u,M(q-\ell)+w)
+                     \quad(J=W,U,V).
+\]
+In this subsection the endpoints are fixed as $z$ varies.
+
+\begin{lemma}\label{lem:poles}
+Write $E_K(u,w)=\exp(K((u+w-1)/M-m))$. Uniformly over these endpoints and $K\in[K_0,K_1]$,
+\begin{align}
+ \frac{[z^j]S_W}{(Mn/(2\pi))^j}
+     &=-\frac{2}{M}\cos(\pi j/2) E_K(u,w)+o(1),\label{eq:SW}\\
+ \frac{[z^j]S_U}{n(Mn/(2\pi))^j}
+     &=-\frac{2}{\pi}\sin(\pi j/2) E_K(u,w)+o(1),\label{eq:SU}\\
+ \frac{[z^j]S_V}{(Mn/(2\pi))^j}
+     &=o(1).\label{eq:SV}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The sums of the first two kernels are
+\begin{align*}
+ S_W(z)&=\frac{(q+1)(e^z-1)}{e^{Pz}-1},\\
+ S_U(z)&=\frac{(e^{uz}+e^{wz})(e^{M(q+1)z}-1)/(e^{Mz}-1)-(q+1)(1+e^z)}
+                  {e^z(e^{Pz}-1)}.
+\end{align*}
+On $|z|=3\pi/(Mn)$ the factor $e^{Pz}-1$ stays away from zero for large $n$. The only possible poles inside are $\zeta_\pm=\pm 2\pi i/P$, since the origin is removable. The integrals on this outer circle are exponentially small after normalization. The residues of $S_W$ are $(\zeta_\pm/M)(1+O_{d,p,m}(1/n))$. Those of $S_U$ are $-2/M+O_{d,p,m}(1/n)$ since $M(q+1)\zeta_\pm=\pm 2\pi i+O_{d,p,m}(1/n)$. Summing minus the residues multiplied by $\zeta_\pm^{-j-1}$ gives \eqref{eq:SW} and \eqref{eq:SU}, using
+\[
+                          (P/(Mn))^j=E_K(u,w)+o(1).
+\]
+
+For $V$ the logarithms may have singularities inside the outer circle. On the inner circle $|z|=2\pi/(M(n+4))$ we have
+\[
+        S_V(z)=\frac{e^z-1}{e^{Pz}-1}
+            \sum_{\ell=0}^q \int_{M\ell-1}^{M\ell}
+                       \frac{z}{1-e^{-(s+u)z}}\,ds
+\]
+by \eqref{eq:Fint}. The intervals have disjoint interiors and lie in $[-1,Mq]$. The integral of the absolute value over this full interval is $O_{d,p,m}(\log(n+1))$. Indeed the distance of $(s+u)z$ from zero is $|s+u||z|$, and its distance from every other multiple of $2\pi i$ is at least $c(1+Mq-s)|z|$ since $|u|\le M(1+2C_0/d+.02m)$ and $q=n-m$. Integrate the two reciprocal bounds, using $\Re u>1+b/(2d)$.
+
+The first factor has angular mean in absolute value at most $C_{d,p,m}\log(n+1)/n$ by the distance estimate in \eqref{eq:local}, now with $y=1/n+\dist(\theta,\pi/2+\pi\mathbb Z)$. Indeed $|P|/M\le n+2.1-.98m$ and $|\Im P|/M\le .1+.02m$, so the radial gap in the product from $2\pi$ is at least a constant over $n$, and for angular distances larger than $C_m/n$ the angular bound applies. Since $((n+4)/n)^j$ stays bounded, Cauchy's formula gives \eqref{eq:SV}.
+\end{proof}
+
+\subsection{The mixed coefficient limit}
+
+Put
+\[
+     L_v(j)=\frac2\pi\sin(\pi j/2),\qquad L_h(j)=\frac2M\cos(\pi j/2).
+\]
+For $K\ge K_0$ write $\xi_K=e^{-K}$ and define
+\begin{equation}\label{eq:amplitude}
+       A_g(K)=\frac{G_g(\xi_K)}{D_g(\xi_K)}
+              e^{-K/M}
+            \left(\bar\mu(\xi_K)(u\mapsto e^{Ku/M})\right)^2 .
+\end{equation}
+
+\begin{proposition}\label{prop:low}
+The functions $A_g$ are finite and continuous on $[K_0,\infty)$. One has
+\begin{equation}\label{eq:mix}
+          \frac{c_{g,n,j}}{Q_{g,n,j}}=L_g(j) A_g(K)+o(1)
+\end{equation}
+uniformly for $K=j/n$ in compact intervals $[K_0,K_1]$. At $A=M\alpha$,
+\begin{equation}\label{eq:actual}
+    A_v(A)=v(1)\,p M^2(1-p)^2 M_p^2,\qquad
+    A_h(A)=\frac{h(1)}{v(1)}\,p M^2(1-p)^2 M_p^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First consider one outer length $q=n-m>n/2$ with $m$ fixed. To select it in a quotient, multiply the corresponding summands of its numerator and denominator in \eqref{eq:outer} by a common new variable and differentiate at one. There is at most one such length in degree $n$. The quotient rule thus gives exactly its contribution as
+\begin{equation}\label{eq:mark}
+ [\xi^m]\frac1{D_{g,H}(\xi,z)}
+  \sum_{\ell=0}^q\iint
+      \mathcal K_{g,H}(M\ell+u,M(q-\ell)+w)
+         \,d\bar\mu_H(u)\,d\bar\mu_H(w),
+\end{equation}
+where the branching laws use $\xi$, the denominator includes the same normalization as in \eqref{eq:outer}, and
+\[
+    \mathcal K_{v,H}=W-e^z v_H(\xi,z)U,\qquad
+    \mathcal K_{h,H}=V-h_H(\xi,z)W .
+\]
+
+In \eqref{eq:mark} replace the branching laws with remainder by $\bar\mu(\xi)$, the scalar quantities $g_H,D_{g,H}$ by $G_g(\xi),D_g(\xi)$, and the separate multiplier $e^z$ of $U$ by one. Keep the $z$ dependence inside $W,U,V$. After extraction of $[z^j]$ and division by $Q_{g,n,j}$ the error is $o(1)$ when $H\to\infty$ first and then $n\to\infty$. To check this, use $|z|=2\pi/(M(n+4))$. On the enlarged endpoint domains the kernels in the summands have modulus at most $C_{d,p,m} n^{s_g-1}/y$ with $y$ as in Lemma~\ref{lem:poles}. This follows as in \eqref{eq:local}, since each individual logarithm in \eqref{eq:Fint} is bounded. At each fixed $z$ use these kernels as fixed tests in \eqref{eq:freeze}, which compares the actions at $z$ and zero on the same test. Apply the tensor bound one variable at a time. At each of the finitely many orders through $m$ the scalar replacements cost the same $O_{d,p,m}(|z|+(3/4)^H)$ by Lemma~\ref{lem:holp} and Cauchy's estimate at fixed order. There are $q+1$ summands. After integration in Cauchy's formula the normalized error is at most
+\[
+              C_{d,p,m,K_1}\bigl(1/n+(3/4)^H\bigr)\log(n+1).
+\]
+This proves the replacement.
+
+We can now sum over $\ell$ before taking the endpoint functionals. The uniform errors in Lemma~\ref{lem:poles} remain $o(1)$ under these fixed-order functionals. For speed the $S_W$ term is smaller by a factor of $n$, and for dimension $S_V$ is negligible. The result for this $m$, up to $o(1)$, is
+\begin{equation}\label{eq:fixedm}
+ L_g(j)e^{-K(1/M+m)}
+       [\xi^m]\frac{G_g(\xi)}{D_g(\xi)}
+           \bigl(\bar\mu(\xi)(u\mapsto e^{K u/M})\bigr)^2 .
+\end{equation}
+An inner length $q$ has negligible contribution by Lemma~\ref{lem:inside}. Proposition~\ref{prop:err} permits summing the limits over $m\ge0$. Its geometric bound is summable since $P_d e^{-K_0/20}<1$ for large $d$, and terms with no long length tend to zero. At fixed truncation in $m$ the estimates are uniform in $K$, and the tail is uniformly small.
+
+To identify the sum observe that
+\[
+   |\bar\mu_{H,k}(u\mapsto e^{K u/M})|
+       \le P_d^{k+1}\exp\bigl(K(1+C_0/d+.01k)\bigr)
+                     \qquad (z=0).
+\]
+Here $\bar\mu_{H,k}$ denotes a coefficient at branching height $H$, including the remainder. The estimate follows from \eqref{eq:total} and the test norm bound, taking the degree bound at least $k$ and omitting tags larger than the cap when necessary. Thus evaluation at $\xi=e^{-K}$ converges uniformly in height and locally uniformly in $K\ge K_0$. The same bound holds for the limiting functionals. This proves \eqref{eq:mix} and continuity.
+
+At $K=A$, evaluation at finite height gives exactly
+\[
+             \E e^{\alpha I}\cdot
+               \E_{\xi_*}[e^{\alpha/X_H}\mid\text{branching root}],
+\]
+where $X_H$ in this conditional expression starts at the branching vertex before adding the independent initial chain. Under the coupling of Lemma~\ref{lem:approx}, $1/X_H$ increases to $1/X$ at the branching vertex. Thus $M_p$ is finite by the series bound and monotone convergence. Finally
+\[
+            \E e^{\alpha I}
+                     =\frac{M(1-p)}{1-\xi_*}.
+\]
+This factor occurs independently at both ends. Inserting it in \eqref{eq:amplitude}, with \eqref{eq:den} and $e^{-A/M}=p$, gives \eqref{eq:actual}.
+\end{proof}
+
+\section{Summation over chain lengths}
+
+\begin{proof}[Proof of Theorem~\ref{th:Borel}]
+Recall $A=M\alpha$. From \eqref{eq:series},
+\[
+             b_{g,j}=\sum_{n\ge0} e^{-A n} c_{g,n,j}.
+\]
+The central range is
+\[
+                         j/(2A)\le n\le 2j/A.
+\]
+On it $K=j/n$ lies between $A/2$ and $2A$, and $A/2\ge K_0$. At fixed $p,d$, Proposition~\ref{prop:low} applies uniformly throughout this range.
+
+We use \eqref{eq:rough} outside the range. Since $\log P_d\le .01 A$ for large $d$, on dividing by $(j/(2\pi e\alpha))^j$ and writing $x=A(n+L_{d,p})/j$, the bound becomes
+\[
+             C_{d,p}\exp\bigl(j(\log x+1-.99x)\bigr).
+\]
+For large $j$, outside the central range we have either $x\le .55$ or $x\ge 1.95$. On both intervals $\log x+1-.98x\le-c$ for an absolute $c>0$. The remaining factor $e^{-.01 A(n+L_{d,p})}$ is summable. Thus the tail is exponentially small relative to $j! R_p^{-j}$.
+
+For every fixed nonnegative integer $s$,
+\begin{equation}\label{eq:gamma}
+         \sum_{n\ge1} e^{-A n}n^{j+s}
+                 \sim \frac{(j+s)!}{A^{j+s+1}} .
+\end{equation}
+Indeed the error in replacing the sum by the integral on $[0,\infty)$ is at most twice the maximum of the integrand by unimodality. Its ratio to the integral tends to zero by Stirling's formula. Under these weights $j/n$ concentrates at $A$. For example, applying \eqref{eq:gamma} also with the power increased by one and by two shows that the mean square of $n/j-1/A$ tends to zero. Since $A_g$ is continuous on the compact central range, Proposition~\ref{prop:low}, the tail estimate and \eqref{eq:gamma} give
+\[
+  b_{g,j}=\frac{(j+s_g)!}{R_p^j}
+       \left(\frac{L_g(j)A_g(A)}{A^{1+s_g}}+o(1)\right).
+\]
+For speed the factor $M^2$ in \eqref{eq:actual} cancels against $A^2$. For dimension it cancels against one power of $M$ in $A$ and the other in $L_h(j)$. This gives \eqref{eq:constants}--\eqref{eq:even}. Both constants are positive by \eqref{eq:ratios} at one, since $W>0$ and $F>0$.
+
+It remains to pass from $z$ to $\lambda-1$. Put $B_j=b_{g,j}/j!$, $A_j=g^{(j)}(1)/(j!)^2$, and $\phi(x)=\log(1+x)$. Formal composition of Taylor series gives for $j\ge1$
+\[
+   A_j=\sum_{m=0}^{j-1} T_{j,m}B_{j-m},\qquad
+   T_{j,m}=\frac{(j-m)!}{j!}[x^m]\left(\frac{\phi(x)}x\right)^{j-m}.
+\]
+The coefficients of $\phi(x)/x$ are bounded by one in absolute value, so
+\[
+        |T_{j,m}|\le\frac{(j-m)!}{j!}\binom{j-1}{m}\le\frac1{m!}.
+\]
+For fixed $m$, the highest power in $j$ of the coefficient before multiplication by the factorial ratio comes from choosing $m$ linear terms. Hence $T_{j,m}\to(-1/2)^m/m!$. By \eqref{eq:odd}--\eqref{eq:even}, $|B_j|\le C_{d,p}(j+1)^{s_g} R_p^{-j}$. After normalizing by $(j+1)^{s_g}R_p^{-j}$, the term of index $m$ is bounded by $C_{d,p} R_p^m/m!$. On each residue class of $j$ modulo four, dominated convergence therefore gives \eqref{eq:phase}, using
+\[
+ \sum_{m\ge0}\frac{(-R_p/2)^m}{m!} i^{-m}=e^{iR_p/2}.
+\]
+Finally multiply \eqref{eq:phase} by $(j+1)^{s_g}(ir)^j$ and sum for $0<r<1$. The terms with an alternating sign remain bounded, since their sums involve $(1+r)^{-1-s_g}$. The nonalternating terms have sum $(1-r)^{-1-s_g}$ times $i C_v e^{-iR_p/2}/2$ or $C_h e^{-iR_p/2}/2$, respectively. The errors are $o((1-r)^{-1-s_g})$ by splitting at a fixed sufficiently large index. This proves \eqref{eq:borelv} and \eqref{eq:borelh}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Lemma~\ref{lem:approx} gives smoothness. The coefficient bounds in the last proof give radius at least $R_p$ for each $\widehat{\mathcal B}_g$. The divergence on the imaginary radii gives equality. The Cauchy--Hadamard formula is exactly \eqref{eq:exact}.
+\end{proof}
+
+\needspace{9\baselineskip}
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to seek problems with a documented history of partial progress and to compare new arguments with the strongest available results. I also asked for separate work on the proof and its verification. Astra selected the regularity problem, developed the coefficient estimates and the asymptotic summation over chain lengths, checked the formulas and estimates in independent passes, and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Aid}
+E. Aïdékon, Speed of the biased random walk on a Galton--Watson tree,
+\emph{Probab. Theory Related Fields} \textbf{159} (2014), 597--617. \arxiv{1111.4313}.
+
+\bibitem{BT}
+A. Bowditch and Y. Tokushige, Differentiability of the speed of biased random walks on Galton--Watson trees,
+\emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{17} (2020), 609--642. \arxiv{1906.07913}.
+
+\bibitem{Retr}
+A. Bowditch and Y. Tokushige, Retraction of: The speed of a biased random walk on a Galton--Watson tree is analytic,
+\emph{Electron. Commun. Probab.} \textbf{26} (2021), no.~58. \href{https://doi.org/10.1214/21-ECP437}{doi:10.1214/21-ECP437}.
+
+\bibitem{Lin}
+S. Lin, Harmonic measure for biased random walk in a supercritical Galton--Watson tree,
+\emph{Bernoulli} \textbf{25} (2019), 3652--3672. \arxiv{1707.01811}.
+
+\bibitem{LPP}
+R. Lyons, R. Pemantle and Y. Peres,
+\href{https://rdlyons.pages.iu.edu/pdf/biased7.pdf}{Biased random walks on Galton--Watson trees},
+\emph{Probab. Theory Related Fields} \textbf{106} (1996), 249--264.
+
+\bibitem{Open}
+R. Lyons, R. Pemantle and Y. Peres,
+\href{https://rdlyons.pages.iu.edu/pdf/opentree7.pdf}{Unsolved problems concerning random walks on trees},
+in \emph{Classical and Modern Branching Processes}, Springer, New York, 1997, 223--238.
+\href{https://doi.org/10.1007/978-1-4612-1862-3_18}{doi:10.1007/978-1-4612-1862-3\_18}. The linked version incorporates the \href{https://rdlyons.pages.iu.edu/errata/opentree1.pdf}{authors' correction} of the interval in Question 2.2.
+
+\bibitem{Rou}
+P. Rousselin, Invariant measures, Hausdorff dimension and dimension drop of some harmonic measures on Galton--Watson trees,
+\emph{Electron. J. Probab.} \textbf{23} (2018), no.~46, 1--31. \arxiv{1708.06965}.
+
+\bibitem{Sh}
+Y. Shmalo, Escape, speed and harmonic dimension on Galton--Watson trees,
+\href{https://github.com/yspennstate/escape-speed-and-harmonic-dimension-on-galton-watson-trees/tree/349989fdb87fa3601c07d44de6a5fb1d515ca235}{preprint} (2026).
+\href{https://doi.org/10.5281/zenodo.25625532}{doi:10.5281/zenodo.25625532}.
+\end{thebibliography}
+\end{document}
+
